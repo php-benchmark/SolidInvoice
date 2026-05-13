@@ -164,7 +164,7 @@
         "symfony/telegram-notifier": "^7.1",
         "symfony/telnyx-notifier": "^7.1",
         "symfony/translation": "^7.1",
-        "symfony/turbo-sms-notifier": "^7.1",
+        "symfony/turbo-sms-notifier": "^8.0",
         "symfony/twig-bridge": "^7.1",
         "symfony/twig-bundle": "^7.1",
         "symfony/twilio-notifier": "^7.1",
