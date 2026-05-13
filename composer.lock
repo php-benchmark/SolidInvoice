@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "62d2d5e220d738d87e84aff05b68c13f",
+    "content-hash": "da736ab355070c9ca9dacdf4367352a2",
     "packages": [
         {
             "name": "alcohol/iso4217",
@@ -18727,22 +18727,22 @@
         },
         {
             "name": "symfony/turbo-sms-notifier",
-            "version": "v7.4.4",
+            "version": "v8.0.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/turbo-sms-notifier.git",
-                "reference": "9c058aa8c80fb76fde550e24fe0ab20a1a61f916"
+                "reference": "938428b094453eac8047761bfd5c737cbbf1d165"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/turbo-sms-notifier/zipball/9c058aa8c80fb76fde550e24fe0ab20a1a61f916",
-                "reference": "9c058aa8c80fb76fde550e24fe0ab20a1a61f916",
+                "url": "https://api.github.com/repos/symfony/turbo-sms-notifier/zipball/938428b094453eac8047761bfd5c737cbbf1d165",
+                "reference": "938428b094453eac8047761bfd5c737cbbf1d165",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.2",
-                "symfony/http-client": "^6.4|^7.0|^8.0",
-                "symfony/notifier": "^7.2|^8.0",
+                "php": ">=8.4",
+                "symfony/http-client": "^7.4|^8.0",
+                "symfony/notifier": "^7.4|^8.0",
                 "symfony/polyfill-mbstring": "^1.0"
             },
             "type": "symfony-notifier-bridge",
@@ -18776,7 +18776,7 @@
                 "turbo-sms"
             ],
             "support": {
-                "source": "https://github.com/symfony/turbo-sms-notifier/tree/v7.4.4"
+                "source": "https://github.com/symfony/turbo-sms-notifier/tree/v8.0.4"
             },
             "funding": [
                 {
@@ -18796,7 +18796,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-01-05T08:47:25+00:00"
+            "time": "2026-01-05T09:27:50+00:00"
         },
         {
             "name": "symfony/twig-bridge",
