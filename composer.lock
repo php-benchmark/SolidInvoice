@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "62d2d5e220d738d87e84aff05b68c13f",
+    "content-hash": "b2b21fb0bf05fa37c260f21621535743",
     "packages": [
         {
             "name": "alcohol/iso4217",
@@ -18555,22 +18555,22 @@
         },
         {
             "name": "symfony/telnyx-notifier",
-            "version": "v7.4.0",
+            "version": "v8.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/telnyx-notifier.git",
-                "reference": "6299a30bba399484f21cb7ee0bd6ce4b479ea73f"
+                "reference": "253882ba37eed0e62b0954e95ad2db646589f56f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/telnyx-notifier/zipball/6299a30bba399484f21cb7ee0bd6ce4b479ea73f",
-                "reference": "6299a30bba399484f21cb7ee0bd6ce4b479ea73f",
+                "url": "https://api.github.com/repos/symfony/telnyx-notifier/zipball/253882ba37eed0e62b0954e95ad2db646589f56f",
+                "reference": "253882ba37eed0e62b0954e95ad2db646589f56f",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.2",
-                "symfony/http-client": "^6.4|^7.0|^8.0",
-                "symfony/notifier": "^7.2|^8.0"
+                "php": ">=8.4",
+                "symfony/http-client": "^7.4|^8.0",
+                "symfony/notifier": "^7.4|^8.0"
             },
             "type": "symfony-notifier-bridge",
             "autoload": {
@@ -18603,7 +18603,7 @@
                 "telnyx"
             ],
             "support": {
-                "source": "https://github.com/symfony/telnyx-notifier/tree/v7.4.0"
+                "source": "https://github.com/symfony/telnyx-notifier/tree/v8.0.0"
             },
             "funding": [
                 {
@@ -18623,7 +18623,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2025-07-31T09:31:17+00:00"
+            "time": "2025-08-01T16:41:19+00:00"
         },
         {
             "name": "symfony/translation",
