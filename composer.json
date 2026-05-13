@@ -114,7 +114,7 @@
         "symfony/http-client-contracts": "^3.6",
         "symfony/http-foundation": "^7.1",
         "symfony/http-kernel": "^7.1",
-        "symfony/infobip-notifier": "^7.1",
+        "symfony/infobip-notifier": "^8.0",
         "symfony/intl": "^7.4",
         "symfony/iqsms-notifier": "^7.1",
         "symfony/light-sms-notifier": "^7.1",
