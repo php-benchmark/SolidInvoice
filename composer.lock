@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "62d2d5e220d738d87e84aff05b68c13f",
+    "content-hash": "9159afe61ff25e3b83f69fe124ddd9b3",
     "packages": [
         {
             "name": "alcohol/iso4217",
@@ -17743,22 +17743,22 @@
         },
         {
             "name": "symfony/sinch-notifier",
-            "version": "v7.4.0",
+            "version": "v8.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/sinch-notifier.git",
-                "reference": "3bcf064c7be9c95145fb07d9e3238d64204ac1c1"
+                "reference": "1c1334a5ae998b4705b3fd6f6e79feff3d591454"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/sinch-notifier/zipball/3bcf064c7be9c95145fb07d9e3238d64204ac1c1",
-                "reference": "3bcf064c7be9c95145fb07d9e3238d64204ac1c1",
+                "url": "https://api.github.com/repos/symfony/sinch-notifier/zipball/1c1334a5ae998b4705b3fd6f6e79feff3d591454",
+                "reference": "1c1334a5ae998b4705b3fd6f6e79feff3d591454",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.2",
-                "symfony/http-client": "^6.4|^7.0|^8.0",
-                "symfony/notifier": "^7.2|^8.0"
+                "php": ">=8.4",
+                "symfony/http-client": "^7.4|^8.0",
+                "symfony/notifier": "^7.4|^8.0"
             },
             "type": "symfony-notifier-bridge",
             "autoload": {
@@ -17791,7 +17791,7 @@
                 "sms"
             ],
             "support": {
-                "source": "https://github.com/symfony/sinch-notifier/tree/v7.4.0"
+                "source": "https://github.com/symfony/sinch-notifier/tree/v8.0.0"
             },
             "funding": [
                 {
@@ -17811,7 +17811,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2025-07-31T09:31:17+00:00"
+            "time": "2025-08-01T16:41:19+00:00"
         },
         {
             "name": "symfony/slack-notifier",
