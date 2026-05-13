@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "62d2d5e220d738d87e84aff05b68c13f",
+    "content-hash": "c4503f23dfcd2560550505605a3a281c",
     "packages": [
         {
             "name": "alcohol/iso4217",
@@ -12753,22 +12753,22 @@
         },
         {
             "name": "symfony/google-chat-notifier",
-            "version": "v7.4.4",
+            "version": "v8.0.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/google-chat-notifier.git",
-                "reference": "dfa3616dd17357fde5164799a193fa076585395f"
+                "reference": "3ca0c06e4b5be1cb41121449cfab14b790abca76"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/google-chat-notifier/zipball/dfa3616dd17357fde5164799a193fa076585395f",
-                "reference": "dfa3616dd17357fde5164799a193fa076585395f",
+                "url": "https://api.github.com/repos/symfony/google-chat-notifier/zipball/3ca0c06e4b5be1cb41121449cfab14b790abca76",
+                "reference": "3ca0c06e4b5be1cb41121449cfab14b790abca76",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.2",
-                "symfony/http-client": "^6.4|^7.0|^8.0",
-                "symfony/notifier": "^7.3|^8.0"
+                "php": ">=8.4",
+                "symfony/http-client": "^7.4|^8.0",
+                "symfony/notifier": "^7.4|^8.0"
             },
             "type": "symfony-notifier-bridge",
             "autoload": {
@@ -12802,7 +12802,7 @@
                 "notifier"
             ],
             "support": {
-                "source": "https://github.com/symfony/google-chat-notifier/tree/v7.4.4"
+                "source": "https://github.com/symfony/google-chat-notifier/tree/v8.0.4"
             },
             "funding": [
                 {
@@ -12822,7 +12822,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-01-08T08:25:11+00:00"
+            "time": "2026-01-08T08:40:07+00:00"
         },
         {
             "name": "symfony/google-mailer",
