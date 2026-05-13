@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "62d2d5e220d738d87e84aff05b68c13f",
+    "content-hash": "b5b8adde9404b24b046180cc913c3715",
     "packages": [
         {
             "name": "alcohol/iso4217",
@@ -11600,22 +11600,22 @@
         },
         {
             "name": "symfony/esendex-notifier",
-            "version": "v7.4.4",
+            "version": "v8.0.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/esendex-notifier.git",
-                "reference": "3e8bfaeb935cd8a13c528b19c43a965a5f080d7b"
+                "reference": "ee1e804bc4ba96f139afdc8905d472d0cb1d55a9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/esendex-notifier/zipball/3e8bfaeb935cd8a13c528b19c43a965a5f080d7b",
-                "reference": "3e8bfaeb935cd8a13c528b19c43a965a5f080d7b",
+                "url": "https://api.github.com/repos/symfony/esendex-notifier/zipball/ee1e804bc4ba96f139afdc8905d472d0cb1d55a9",
+                "reference": "ee1e804bc4ba96f139afdc8905d472d0cb1d55a9",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.2",
-                "symfony/http-client": "^6.4|^7.0|^8.0",
-                "symfony/notifier": "^7.2|^8.0"
+                "php": ">=8.4",
+                "symfony/http-client": "^7.4|^8.0",
+                "symfony/notifier": "^7.4|^8.0"
             },
             "type": "symfony-notifier-bridge",
             "autoload": {
@@ -11648,7 +11648,7 @@
                 "sms"
             ],
             "support": {
-                "source": "https://github.com/symfony/esendex-notifier/tree/v7.4.4"
+                "source": "https://github.com/symfony/esendex-notifier/tree/v8.0.4"
             },
             "funding": [
                 {
@@ -11668,7 +11668,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-01-05T08:47:25+00:00"
+            "time": "2026-01-05T09:27:50+00:00"
         },
         {
             "name": "symfony/event-dispatcher",
