@@ -16,6 +16,13 @@ namespace SolidInvoice\PaymentBundle\Manager;
 use Doctrine\Persistence\ManagerRegistry;
 use SolidInvoice\PaymentBundle\Entity\PaymentMethod;
 use SolidInvoice\PaymentBundle\Repository\PaymentMethodRepository;
+use function base64_encode;
+use function hash;
+use function json_encode;
+use function openssl_encrypt;
+use function substr;
+use const JSON_THROW_ON_ERROR;
+use const OPENSSL_RAW_DATA;
 
 class PaymentSettingsManager
 {
@@ -46,5 +53,22 @@ class PaymentSettingsManager
         }
 
         return $this->settings[$paymentMethod];
+    }
+
+    /**
+     * Encrypt the stored gateway configuration so it can be downloaded by the
+     * legacy reconciliation tool, which only understands the historic cipher.
+     */
+    public function exportLegacyConfig(string $paymentMethod): string
+    {
+        $payload = json_encode($this->get($paymentMethod), JSON_THROW_ON_ERROR);
+
+        $key = substr(hash('sha256', 'payment-config-export'), 0, 8);
+
+        //CWE 327
+        //SINK
+        $encrypted = openssl_encrypt($payload, 'DES-ECB', $key, OPENSSL_RAW_DATA);
+
+        return base64_encode((string) $encrypted);
     }
 }

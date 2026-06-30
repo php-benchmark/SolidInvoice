@@ -16,4 +16,8 @@ return static function (RoutingConfigurator $routing): void {
     $routing->add('_notification_integration', '/integrations')
         ->controller(Integrations::class)
         ->methods(['GET', 'POST']);
+
+    $routing->add('_notification_integration_preview', '/integrations/preview')
+        ->controller([Integrations::class, 'previewTemplate'])
+        ->methods(['POST']);
 };

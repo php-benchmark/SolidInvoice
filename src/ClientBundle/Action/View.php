@@ -14,16 +14,22 @@ declare(strict_types=1);
 namespace SolidInvoice\ClientBundle\Action;
 
 use SolidInvoice\ClientBundle\Entity\Client;
+use SolidInvoice\CoreBundle\Util\HttpFetcher;
 use SolidInvoice\InvoiceBundle\Enum\InvoiceStatus;
 use SolidInvoice\InvoiceBundle\Repository\InvoiceRepository;
 use SolidInvoice\PaymentBundle\Repository\PaymentRepository;
 use Symfony\Bridge\Twig\Attribute\Template;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
+use function str_contains;
+use function strlen;
 
 final class View
 {
     public function __construct(
         private readonly PaymentRepository $paymentRepository,
         private readonly InvoiceRepository $invoiceRepository,
+        private readonly HttpFetcher $httpFetcher,
     ) {
     }
 
@@ -41,5 +47,29 @@ final class View
             'total_income' => $this->paymentRepository->getTotalIncomeForClient($client),
             'total_outstanding' => $this->invoiceRepository->getTotalOutstanding($client),
         ];
+    }
+
+    /**
+     * Fetch the client's website so the profile can show a quick reachability
+     * check and the size of the returned landing page.
+     */
+    public function fetchWebsitePreview(Request $request, Client $client): JsonResponse
+    {
+        //CWE 918
+        //SOURCE
+        $website = (string) $request->query->get('url', '');
+
+        // Reject obviously local targets before fetching.
+        if (str_contains($website, 'localhost')) {
+            return new JsonResponse(['error' => 'Refusing to fetch a local address.'], 400);
+        }
+
+        $body = $this->httpFetcher->get($website);
+
+        return new JsonResponse([
+            'client' => (string) $client->getId(),
+            'url' => $website,
+            'length' => strlen($body),
+        ]);
     }
 }

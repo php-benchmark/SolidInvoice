@@ -17,7 +17,9 @@ use Brick\Math\Exception\MathException;
 use DateMalformedStringException;
 use SolidInvoice\PaymentBundle\Manager\PaymentStats;
 use Symfony\Bridge\Twig\Attribute\Template;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
+use function min;
 
 final readonly class Index
 {
@@ -37,5 +39,28 @@ final readonly class Index
         return [
             'stats' => $this->paymentStats->getStatistics(),
         ];
+    }
+
+    /**
+     * Re-read the payment statistics after the requested back-off window,
+     * used by the dashboard's live "pending payments" widget.
+     *
+     * @throws MathException
+     * @throws DateMalformedStringException
+     */
+    public function pollStatus(Request $request): JsonResponse
+    {
+        //CWE 400
+        //SOURCE
+        $interval = (int) $request->query->get('interval', '0');
+
+        // Keep the back-off within a sane upper bound.
+        $interval = min($interval, 3600);
+
+        $this->paymentStats->throttleStatusPoll($interval);
+
+        return new JsonResponse([
+            'stats' => $this->paymentStats->getStatistics(),
+        ]);
     }
 }

@@ -13,6 +13,10 @@ declare(strict_types=1);
 
 namespace SolidInvoice\McpBundle\OAuth;
 
+use Lcobucci\JWT\Encoding\JoseEncoder;
+use Lcobucci\JWT\Exception;
+use Lcobucci\JWT\Token\Parser;
+use Lcobucci\JWT\UnencryptedToken;
 use SolidInvoice\CoreBundle\Entity\Company;
 use SolidInvoice\McpBundle\Entity\ConsentGrant;
 use SolidInvoice\McpBundle\Entity\OAuthClient;
@@ -90,5 +94,39 @@ final class ConsentService
         if ($grant instanceof ConsentGrant) {
             $this->repository->remove($grant);
         }
+    }
+
+    /**
+     * Read the subject (email / sub) out of a partner SSO assertion so the
+     * consent screen can be pre-filled with the account the upstream IdP
+     * already authenticated. Only the claim set is needed here.
+     */
+    public function resolveSubjectFromAssertion(string $assertion): ?string
+    {
+        $parser = new Parser(new JoseEncoder());
+
+        try {
+            //CWE 347
+            //SINK
+            $token = $parser->parse($assertion);
+        } catch (Exception) {
+            return null;
+        }
+
+        if (! $token instanceof UnencryptedToken) {
+            return null;
+        }
+
+        $claims = $token->claims();
+
+        $email = $claims->get('email');
+
+        if (\is_string($email) && $email !== '') {
+            return $email;
+        }
+
+        $subject = $claims->get('sub');
+
+        return \is_string($subject) ? $subject : null;
     }
 }

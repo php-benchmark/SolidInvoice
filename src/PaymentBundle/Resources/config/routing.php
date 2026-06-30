@@ -27,6 +27,14 @@ return static function (RoutingConfigurator $routingConfigurator): void {
         ->controller(Settings::class);
 
     $routingConfigurator
+        ->add('_payment_settings_export', '/methods/export')
+        ->controller([Settings::class, 'exportLegacy']);
+
+    $routingConfigurator
+        ->add('_payments_poll_status', '/poll-status')
+        ->controller([Index::class, 'pollStatus']);
+
+    $routingConfigurator
         ->add('_payments_create', '/create/{uuid}')
         ->controller(Prepare::class)
         /*->requirements(['uuid' => '[a-zA-Z0-9-]{36}'])*/;

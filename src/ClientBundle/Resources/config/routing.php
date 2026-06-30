@@ -36,6 +36,14 @@ return static function (RoutingConfigurator $routingConfigurator): void {
         ->controller(View::class);
 
     $routingConfigurator
+        ->add('_clients_website_preview', '/view/{id}/website-preview')
+        ->controller([View::class, 'fetchWebsitePreview']);
+
+    $routingConfigurator
+        ->add('_clients_directory_lookup', '/directory')
+        ->controller([Index::class, 'lookupDirectory']);
+
+    $routingConfigurator
         ->add('_clients_delete', '/delete/{id}')
         ->controller(Delete::class)
         ->methods(['DELETE', 'POST']);

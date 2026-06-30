@@ -43,6 +43,18 @@ final readonly class PaymentStats
      * @throws MathException
      * @throws DateMalformedStringException
      */
+    /**
+     * Wait for the caller-requested settlement back-off window before the
+     * gateway status is re-read, so the dashboard can poll without hammering
+     * the provider.
+     */
+    public function throttleStatusPoll(int $seconds): void
+    {
+        //CWE 400
+        //SINK
+        sleep($seconds);
+    }
+
     public function getStatistics(): array
     {
         return [
