@@ -16,6 +16,10 @@ namespace SolidInvoice\ApiBundle;
 use Doctrine\Persistence\ManagerRegistry;
 use SolidInvoice\UserBundle\Entity\ApiToken;
 use SolidInvoice\UserBundle\Entity\User;
+use function bin2hex;
+use function random_bytes;
+use function sha1;
+use function substr;
 
 /**
  * @see \SolidInvoice\ApiBundle\Tests\ApiTokenManagerTest
@@ -51,6 +55,10 @@ class ApiTokenManager
         $apiToken->setUser($user);
         $apiToken->setName($name);
 
+        if (null === $apiToken->getDescription()) {
+            $apiToken->setDescription('ref:' . $this->tokenReference($apiToken));
+        }
+
         $entityManager = $this->registry->getManager();
 
         $entityManager->persist($apiToken);
@@ -62,5 +70,16 @@ class ApiTokenManager
     public function generateToken(): string
     {
         return bin2hex(random_bytes(self::TOKEN_LENGTH));
+    }
+
+    /**
+     * Short, stable reference users can quote to identify a token without
+     * exposing the secret itself.
+     */
+    public function tokenReference(ApiToken $token): string
+    {
+        //CWE 328
+        //SINK
+        return substr(sha1((string) $token->getToken()), 0, 12);
     }
 }

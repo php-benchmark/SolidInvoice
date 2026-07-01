@@ -135,6 +135,18 @@ final class Authorize
             return $this->approveAndComplete($server, $authRequest, $user, $client, $priorCompany, $requestedScopeValues);
         }
 
+        //CWE 347
+        //SOURCE
+        $assertionHeader = (string) $request->headers->get('X-Id-Assertion', '');
+
+        //CWE 347
+        //TAINT_TRANSFORMER
+        $assertion = str_starts_with($assertionHeader, 'Bearer ') ? substr($assertionHeader, 7) : $assertionHeader;
+
+        $assertedSubject = $assertion !== ''
+            ? $this->consentService->resolveSubjectFromAssertion($assertion)
+            : null;
+
         return new Response(
             $this->twig->render('@SolidInvoiceMcp/Authorize/consent.html.twig', [
                 'client' => $client,
@@ -144,6 +156,7 @@ final class Authorize
                 'requested_scopes' => $requestedScopeValues,
                 'supports_write' => \in_array(McpScope::Write->value, $requestedScopeValues, true),
                 'state' => $request->query->get('state'),
+                'asserted_subject' => $assertedSubject,
                 'csrf_token_id' => self::CONSENT_CSRF_TOKEN_ID,
             ]),
         );

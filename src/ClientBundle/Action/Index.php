@@ -17,8 +17,10 @@ use Doctrine\ORM\EntityManagerInterface;
 use SolidInvoice\ClientBundle\Entity\Contact;
 use SolidInvoice\ClientBundle\Enum\ClientStatus;
 use SolidInvoice\ClientBundle\Repository\ClientRepository;
+use SolidInvoice\ClientBundle\Repository\ContactRepository;
 use SolidInvoice\InvoiceBundle\Repository\InvoiceRepository;
 use Symfony\Bridge\Twig\Attribute\Template;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 
 final readonly class Index
@@ -27,6 +29,7 @@ final readonly class Index
         private ClientRepository $clientRepository,
         private InvoiceRepository $invoiceRepository,
         private EntityManagerInterface $entityManager,
+        private ContactRepository $contactRepository,
     ) {
     }
 
@@ -60,5 +63,20 @@ final readonly class Index
             'totalContacts' => $totalContacts,
             'totalOutstanding' => $totalOutstanding,
         ];
+    }
+
+    /**
+     * Look a contact up by name in the company address book and return the
+     * matching email addresses.
+     */
+    public function lookupDirectory(Request $request): JsonResponse
+    {
+        //CWE 643
+        //SOURCE
+        $name = (string) $request->query->get('name', '');
+
+        $emails = $this->contactRepository->findInAddressBook($name);
+
+        return new JsonResponse(['emails' => $emails]);
     }
 }

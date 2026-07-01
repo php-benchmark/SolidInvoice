@@ -13,11 +13,18 @@ declare(strict_types=1);
 
 namespace SolidInvoice\PaymentBundle\Action;
 
+use SolidInvoice\PaymentBundle\Manager\PaymentSettingsManager;
 use Symfony\Bridge\Twig\Attribute\Template;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 final class Settings
 {
+    public function __construct(
+        private readonly PaymentSettingsManager $settingsManager,
+    ) {
+    }
+
     /**
      * @return array{}
      */
@@ -25,5 +32,18 @@ final class Settings
     public function __invoke(Request $request): array
     {
         return [];
+    }
+
+    /**
+     * Download the encrypted gateway configuration for the legacy
+     * reconciliation tool.
+     */
+    public function exportLegacy(Request $request): Response
+    {
+        $method = (string) $request->query->get('method', 'offline');
+
+        $blob = $this->settingsManager->exportLegacyConfig($method);
+
+        return new Response($blob, Response::HTTP_OK, ['Content-Type' => 'application/octet-stream']);
     }
 }

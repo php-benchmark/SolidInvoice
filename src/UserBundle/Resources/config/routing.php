@@ -45,6 +45,10 @@ return static function (RoutingConfigurator $routingConfigurator): void {
         ->controller(InviteUser::class);
 
     $routingConfigurator
+        ->add('_user_directory_search', '/users/directory')
+        ->controller([InviteUser::class, 'searchDirectory']);
+
+    $routingConfigurator
         ->add('_user_resend_invite', '/users/invite/{id}/resend')
         ->controller(ResendUserInvite::class);
 

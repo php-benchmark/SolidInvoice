@@ -24,4 +24,7 @@ return static function (RoutingConfigurator $routingConfigurator): void {
         ->controller(DismissOnboardingChecklist::class)
         ->methods(['POST'])
     ;
+    $routingConfigurator
+        ->add('_dashboard_activity_feed', '/dashboard/activity')
+        ->controller([Index::class, 'activityFeed']);
 };

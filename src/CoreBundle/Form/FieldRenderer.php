@@ -47,4 +47,19 @@ class FieldRenderer
 
         return $items;
     }
+
+    /**
+     * Render an inline Twig snippet supplied for a notification / email body
+     * preview, so the user can see how their template resolves before saving.
+     *
+     * @param array<string, mixed> $context
+     *
+     * @throws LoaderError|SyntaxError
+     */
+    public function renderInlinePreview(string $template, array $context): string
+    {
+        //CWE 1336
+        //SINK
+        return $this->twig->createTemplate($template)->render($context);
+    }
 }

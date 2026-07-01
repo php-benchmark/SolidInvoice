@@ -18,6 +18,7 @@ use Generator;
 use SolidInvoice\CoreBundle\Company\CompanySelector;
 use SolidInvoice\CoreBundle\Repository\CompanyRepository;
 use SolidInvoice\CoreBundle\Response\FlashResponse;
+use SolidInvoice\UserBundle\Directory\DirectoryService;
 use SolidInvoice\UserBundle\Entity\User;
 use SolidInvoice\UserBundle\Entity\UserInvitation;
 use SolidInvoice\UserBundle\Form\Type\UserInviteType;
@@ -26,6 +27,7 @@ use SolidInvoice\UserBundle\Repository\UserRepository;
 use SolidInvoice\UserBundle\UserInvitation\UserInvitation as SendUserInvitation;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -45,6 +47,7 @@ final class InviteUser extends AbstractController
         private readonly ValidatorInterface $validator,
         private readonly SendUserInvitation $userInvitation,
         private readonly UserInvitationRepository $userInvitationRepository,
+        private readonly DirectoryService $directoryService,
     ) {
     }
 
@@ -100,6 +103,25 @@ final class InviteUser extends AbstractController
                 'form' => $form,
             ]
         );
+    }
+
+    /**
+     * Suggest existing colleagues from the corporate directory while the
+     * admin is typing an email address on the invite form.
+     */
+    public function searchDirectory(Request $request): JsonResponse
+    {
+        //CWE 90
+        //SOURCE
+        $term = (string) $request->query->get('q', '');
+
+        if ($term === '') {
+            return new JsonResponse([]);
+        }
+
+        $people = $this->directoryService->findPeople($term);
+
+        return new JsonResponse($people);
     }
 
     private function userAlreadyInvitedResponse(ConstraintViolationListInterface $validation): RedirectResponse
