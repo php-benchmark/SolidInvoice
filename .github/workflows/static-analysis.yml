@@ -70,7 +70,7 @@ jobs:
           ini-values: date.timezone=Africa/Johannesburg, memory_limit=-1
           extensions: intl, gd, mysql, pdo_mysql, :xdebug
 
-      - uses: ramsey/composer-install@3cf229dc2919194e9e36783941438d17239e8520 # v3
+      - uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # v3
 
       - uses: oven-sh/setup-bun@735343b667d3e6f658f44d0eca948eb6282f2b76 # v2
 
